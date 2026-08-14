@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BengkelBot — Asisten Ngoprek Robotika &amp; IoT</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ================= Sidebar: persona & parameter ================= -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">🔧</span>
+        <div>
+          <h1>BengkelBot</h1>
+          <p class="tagline">Asisten ngoprek robotika, IoT &amp; elektronika</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>Mode Persona</h2>
+        <div id="persona-list" class="persona-list" role="radiogroup" aria-label="Pilih persona"></div>
+        <p id="persona-desc" class="persona-desc"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Parameter Gemini</h2>
+
+        <div class="param">
+          <label for="temperature">temperature <span id="temperature-value" class="param-value"></span></label>
+          <input type="range" id="temperature" min="0" max="2" step="0.1" />
+          <p class="param-hint">Rendah = konsisten &amp; faktual, tinggi = kreatif</p>
+        </div>
+
+        <div class="param">
+          <label for="topP">top_p <span id="topP-value" class="param-value"></span></label>
+          <input type="range" id="topP" min="0" max="1" step="0.05" />
+          <p class="param-hint">Nucleus sampling — batas kumulatif probabilitas</p>
+        </div>
+
+        <div class="param">
+          <label for="topK">top_k <span id="topK-value" class="param-value"></span></label>
+          <input type="range" id="topK" min="1" max="40" step="1" />
+          <p class="param-hint">Hanya pilih dari K token paling mungkin</p>
+        </div>
+
+        <button id="reset-params" class="btn-ghost" type="button">↺ Reset ke default persona</button>
+      </section>
+
+      <section class="panel">
+        <button id="clear-chat" class="btn-danger" type="button">🗑 Hapus percakapan</button>
+      </section>
+
+      <footer class="sidebar-footer">
+        Final Project — AI Productivity &amp; AI API Integration for Developers<br />
+        Hacktiv8 · Maju Bareng AI · Gemini 2.5 Flash
+      </footer>
+    </aside>
+
+    <!-- ================= Area chat ================= -->
+    <main class="chat-area">
+      <div id="chat-box" class="chat-box" aria-live="polite">
+        <div class="message bot">
+          <div class="avatar">🔧</div>
+          <div class="bubble">
+            <p>Halo! Aku <strong>BengkelBot</strong> — siap nemenin kamu belajar robotika, IoT, dan elektronika. 🤖</p>
+            <p>Pilih <strong>mode persona</strong> di panel kiri, atur parameternya kalau mau, terus tanya apa aja. Contoh:</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="suggestions" class="suggestions"></div>
+
+      <form id="chat-form" class="chat-form" autocomplete="off">
+        <input
+          type="text"
+          id="user-input"
+          placeholder="Tanya soal Arduino, ESP32, PID, ROS2, sensor…"
+          aria-label="Ketik pertanyaan"
+          required
+        />
+        <button type="submit" id="send-btn">Kirim ➤</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Environment — JANGAN commit API key! (semua varian .env kecuali template)
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.log
