@@ -132,6 +132,12 @@ kandidat pengembangan lanjutan:
 - **Belum ada streaming** — respons ditampilkan setelah selesai digenerate;
   `generateContentStream()` bisa dipakai untuk efek mengetik real-time.
 
+## 📄 Lisensi
+
+Kode proyek ini berlisensi [MIT](LICENSE): bebas dipakai, diubah, dan disebarkan
+selama pemberitahuan hak cipta dan lisensinya tetap disertakan. Pustaka yang
+dipasang lewat `npm install` mengikuti lisensinya masing-masing.
+
 ---
 
 Dibuat oleh **Daffa Adika** untuk Final Project *AI Productivity and AI API
